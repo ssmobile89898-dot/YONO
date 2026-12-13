@@ -1,0 +1,310 @@
+{
+  "entities": {
+    "YonoGame": {
+      "title": "Yono Game Listing",
+      "description": "A verified Yono Rummy, Slots, or Teen Patti application listing in the directory.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Yono Rummy", "Yono Slots", "Teen Patti", "New Launches"]
+        },
+        "isNewLaunch": {
+          "type": "boolean"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "sizeMb": {
+          "type": "number"
+        },
+        "welcomeBonus": {
+          "type": "number"
+        },
+        "bonusText": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "minWithdrawal": {
+          "type": "number"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "downloadsLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "releaseDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "payoutSpeed": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "payoutMethods": {
+          "type": "array"
+        },
+        "supportedGames": {
+          "type": "array"
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        },
+        "packageName": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "apkUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "logoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "screenshots": {
+          "type": "array"
+        },
+        "emblemVariant": {
+          "type": "string",
+          "enum": ["rummy", "slots", "vip", "geometric-emerald", "geometric-gold", "geometric-slate"]
+        },
+        "accentCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6
+        },
+        "securityNote": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 400
+        },
+        "bonusGuide": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 400
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "isNewLaunch",
+        "isPublished",
+        "version",
+        "sizeMb",
+        "welcomeBonus",
+        "bonusText",
+        "minWithdrawal",
+        "rating",
+        "downloadsLabel",
+        "releaseDate",
+        "payoutSpeed",
+        "payoutMethods",
+        "supportedGames",
+        "sha256",
+        "packageName",
+        "apkUrl",
+        "logoUrl",
+        "emblemVariant",
+        "accentCode",
+        "securityNote",
+        "bonusGuide",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FaqItem": {
+      "title": "FAQ Entry",
+      "description": "Frequently asked question displayed on the directory page.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 240
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 1200
+        },
+        "order": {
+          "type": "number"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "question",
+        "answer",
+        "order",
+        "isPublished",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "Admin Access Record",
+      "description": "Authorized admin account entry for role-based management access.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "addedBy", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "Site Settings",
+      "description": "Public site-wide display settings such as the uploaded hero banner image URL.",
+      "type": "object",
+      "properties": {
+        "heroImageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "heroImageUrls": {
+          "type": "array"
+        },
+        "siteLogoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "telegramUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "themeId": {
+          "type": "string",
+          "enum": [
+            "emerald-gold",
+            "crimson-ruby",
+            "royal-sapphire",
+            "violet-amethyst",
+            "amber-crown",
+            "cyan-cyber",
+            "rose-magenta"
+          ]
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["heroImageUrl", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/yonoGames/{gameId}": {
+      "schema": {
+        "$ref": "#/entities/YonoGame"
+      },
+      "description": "Directory catalog of verified Yono Games listings."
+    },
+    "/faqs/{faqId}": {
+      "schema": {
+        "$ref": "#/entities/FaqItem"
+      },
+      "description": "Directory FAQ entries managed from the admin panel."
+    },
+    "/admins/{userId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Authorized admin users allowed to manage the directory."
+    },
+    "/settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/SiteSettings"
+      },
+      "description": "Public directory display settings managed by admin."
+    }
+  }
+}

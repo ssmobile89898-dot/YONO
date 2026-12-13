@@ -1,0 +1,223 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 2 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'ssmobile89898@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin();
+    }
+
+    // Validation blueprint: YonoGame
+    function isValidYonoGame(data, gameId) {
+      return data.keys().hasAll([
+          'id', 'name', 'category', 'isNewLaunch', 'isPublished', 'version',
+          'sizeMb', 'welcomeBonus', 'bonusText', 'minWithdrawal', 'rating',
+          'downloadsLabel', 'releaseDate', 'payoutSpeed', 'payoutMethods',
+          'supportedGames', 'sha256', 'packageName', 'apkUrl', 'logoUrl', 'emblemVariant',
+          'accentCode', 'securityNote', 'bonusGuide', 'updatedBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'name', 'category', 'isNewLaunch', 'isPublished', 'version',
+          'sizeMb', 'welcomeBonus', 'bonusText', 'minWithdrawal', 'rating',
+          'downloadsLabel', 'releaseDate', 'payoutSpeed', 'payoutMethods',
+          'supportedGames', 'sha256', 'packageName', 'apkUrl', 'logoUrl', 'screenshots', 'emblemVariant',
+          'accentCode', 'securityNote', 'bonusGuide', 'updatedBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == gameId &&
+        isValidId(data.id) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 80 &&
+        data.category in ['Yono Rummy', 'Yono Slots', 'Teen Patti', 'New Launches'] &&
+        data.isNewLaunch is bool &&
+        data.isPublished is bool &&
+        data.version is string && data.version.size() >= 1 && data.version.size() <= 32 &&
+        data.sizeMb is number && data.sizeMb > 0 && data.sizeMb <= 2000 &&
+        data.welcomeBonus is number && data.welcomeBonus >= 0 && data.welcomeBonus <= 100000 &&
+        data.bonusText is string && data.bonusText.size() >= 2 && data.bonusText.size() <= 100 &&
+        data.minWithdrawal is number && data.minWithdrawal >= 0 && data.minWithdrawal <= 100000 &&
+        data.rating is number && data.rating >= 0 && data.rating <= 5 &&
+        data.downloadsLabel is string && data.downloadsLabel.size() >= 2 && data.downloadsLabel.size() <= 40 &&
+        data.releaseDate is string && data.releaseDate.size() >= 4 && data.releaseDate.size() <= 20 &&
+        data.payoutSpeed is string && data.payoutSpeed.size() >= 2 && data.payoutSpeed.size() <= 60 &&
+        data.payoutMethods is list && data.payoutMethods.size() >= 1 && data.payoutMethods.size() <= 5 && data.payoutMethods[0] is string &&
+        data.supportedGames is list && data.supportedGames.size() >= 1 && data.supportedGames.size() <= 12 && data.supportedGames[0] is string &&
+        data.sha256 is string && data.sha256.size() >= 16 && data.sha256.size() <= 128 &&
+        data.packageName is string && data.packageName.size() >= 3 && data.packageName.size() <= 120 &&
+        data.apkUrl is string && data.apkUrl.size() <= 500 &&
+        data.logoUrl is string && data.logoUrl.size() <= 500 &&
+        (!('screenshots' in data) || (
+          data.screenshots is list &&
+          data.screenshots.size() <= 4 &&
+          (data.screenshots.size() < 1 || (data.screenshots[0] is string && data.screenshots[0].size() <= 500)) &&
+          (data.screenshots.size() < 2 || (data.screenshots[1] is string && data.screenshots[1].size() <= 500)) &&
+          (data.screenshots.size() < 3 || (data.screenshots[2] is string && data.screenshots[2].size() <= 500)) &&
+          (data.screenshots.size() < 4 || (data.screenshots[3] is string && data.screenshots[3].size() <= 500))
+        )) &&
+        data.emblemVariant in ['rummy', 'slots', 'vip', 'geometric-emerald', 'geometric-gold', 'geometric-slate'] &&
+        data.accentCode is string && data.accentCode.size() >= 1 && data.accentCode.size() <= 6 &&
+        data.securityNote is string && data.securityNote.size() >= 4 && data.securityNote.size() <= 400 &&
+        data.bonusGuide is string && data.bonusGuide.size() >= 4 && data.bonusGuide.size() <= 400 &&
+        data.updatedBy is string && data.updatedBy == request.auth.uid && data.updatedBy.size() <= 128 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Validation blueprint: FaqItem
+    function isValidFaqItem(data, faqId) {
+      return data.keys().hasAll([
+          'id', 'question', 'answer', 'order', 'isPublished', 'updatedBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'question', 'answer', 'order', 'isPublished', 'updatedBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == faqId &&
+        isValidId(data.id) &&
+        data.question is string && data.question.size() >= 4 && data.question.size() <= 240 &&
+        data.answer is string && data.answer.size() >= 4 && data.answer.size() <= 1200 &&
+        data.order is number && data.order >= 0 && data.order <= 1000 &&
+        data.isPublished is bool &&
+        data.updatedBy is string && data.updatedBy == request.auth.uid && data.updatedBy.size() <= 128 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Validation blueprint: AdminUser
+    function isValidAdminUser(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'addedBy', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'role', 'addedBy', 'createdAt']) &&
+        data.uid == userId &&
+        isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        data.role == 'admin' &&
+        data.addedBy is string && data.addedBy == request.auth.uid && data.addedBy.size() <= 128 &&
+        data.createdAt is timestamp;
+    }
+
+    // Validation blueprint: SiteSettings
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll(['heroImageUrl', 'updatedBy', 'updatedAt']) &&
+        data.keys().hasOnly(['heroImageUrl', 'heroImageUrls', 'siteLogoUrl', 'telegramUrl', 'themeId', 'updatedBy', 'updatedAt']) &&
+        data.heroImageUrl is string && data.heroImageUrl.size() <= 500 &&
+        (!('heroImageUrls' in data) || (
+          data.heroImageUrls is list &&
+          data.heroImageUrls.size() <= 5 &&
+          (data.heroImageUrls.size() < 1 || (data.heroImageUrls[0] is string && data.heroImageUrls[0].size() <= 500)) &&
+          (data.heroImageUrls.size() < 2 || (data.heroImageUrls[1] is string && data.heroImageUrls[1].size() <= 500)) &&
+          (data.heroImageUrls.size() < 3 || (data.heroImageUrls[2] is string && data.heroImageUrls[2].size() <= 500)) &&
+          (data.heroImageUrls.size() < 4 || (data.heroImageUrls[3] is string && data.heroImageUrls[3].size() <= 500)) &&
+          (data.heroImageUrls.size() < 5 || (data.heroImageUrls[4] is string && data.heroImageUrls[4].size() <= 500))
+        )) &&
+        (!('siteLogoUrl' in data) || (data.siteLogoUrl is string && data.siteLogoUrl.size() <= 500)) &&
+        (!('telegramUrl' in data) || (data.telegramUrl is string && data.telegramUrl.size() <= 500)) &&
+        (!('themeId' in data) || (data.themeId in [
+          'emerald-gold', 'crimson-ruby', 'royal-sapphire',
+          'violet-amethyst', 'amber-crown', 'cyan-cyber', 'rose-magenta'
+        ])) &&
+        data.updatedBy is string && data.updatedBy == request.auth.uid && data.updatedBy.size() <= 128 &&
+        data.updatedAt is timestamp;
+    }
+
+    // Startup connection check document
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Yono Games Directory Catalog
+    match /yonoGames/{gameId} {
+      allow get: if isValidId(gameId) && (existing().isPublished == true || isAdmin());
+      allow list: if resource.data.isPublished == true || isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(gameId) &&
+        isValidYonoGame(incoming(), gameId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(gameId) &&
+        isValidYonoGame(incoming(), gameId) &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'category', 'isNewLaunch', 'isPublished', 'version',
+          'sizeMb', 'welcomeBonus', 'bonusText', 'minWithdrawal', 'rating',
+          'downloadsLabel', 'releaseDate', 'payoutSpeed', 'payoutMethods',
+          'supportedGames', 'sha256', 'packageName', 'apkUrl', 'logoUrl', 'screenshots', 'emblemVariant',
+          'accentCode', 'securityNote', 'bonusGuide', 'updatedBy', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(gameId);
+    }
+
+    // FAQ Entries
+    match /faqs/{faqId} {
+      allow get: if isValidId(faqId) && (existing().isPublished == true || isAdmin());
+      allow list: if resource.data.isPublished == true || isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(faqId) &&
+        isValidFaqItem(incoming(), faqId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(faqId) &&
+        isValidFaqItem(incoming(), faqId) &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'question', 'answer', 'order', 'isPublished', 'updatedBy', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(faqId);
+    }
+
+    // Admin Users (strictly locked to bootstrapped owner email)
+    match /admins/{userId} {
+      allow get, list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // Site Settings (Hero image banner)
+    match /settings/{settingId} {
+      allow get: if settingId == 'site';
+      allow list: if false;
+      allow create: if isAdmin() &&
+        settingId == 'site' &&
+        isValidSiteSettings(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        settingId == 'site' &&
+        isValidSiteSettings(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'heroImageUrl', 'heroImageUrls', 'siteLogoUrl', 'telegramUrl', 'themeId', 'updatedBy', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+  }
+}

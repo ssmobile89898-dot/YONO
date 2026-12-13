@@ -1,0 +1,6 @@
+{
+  "name": "All Yono Games List",
+  "description": "All Yono Games Complete List - Download the latest verified Yono Games with details on welcome bonuses, minimum withdrawals, app security, and install guides.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

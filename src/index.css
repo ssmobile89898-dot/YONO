@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* 7 Selectable 3D Color Themes */
+[data-yono-theme="emerald-gold"],
+:root {
+  --theme-primary: #059669;
+  --theme-primary-hover: #10b981;
+  --theme-primary-dark: #064e3b;
+  --theme-accent-text: #059669;
+  --theme-accent-text-dark: #34d399;
+  --theme-glow: rgba(16, 185, 129, 0.36);
+  --theme-badge-grad: linear-gradient(135deg, #34d399 0%, #059669 52%, #115e59 100%);
+  --theme-text-grad: linear-gradient(90deg, #047857 0%, #f59e0b 50%, #059669 100%);
+}
+
+[data-yono-theme="crimson-ruby"] {
+  --theme-primary: #dc2626;
+  --theme-primary-hover: #ef4444;
+  --theme-primary-dark: #7f1d1d;
+  --theme-accent-text: #dc2626;
+  --theme-accent-text-dark: #fb7185;
+  --theme-glow: rgba(239, 68, 68, 0.36);
+  --theme-badge-grad: linear-gradient(135deg, #fb7185 0%, #dc2626 52%, #7f1d1d 100%);
+  --theme-text-grad: linear-gradient(90deg, #dc2626 0%, #fbbf24 50%, #e11d48 100%);
+}
+
+[data-yono-theme="royal-sapphire"] {
+  --theme-primary: #2563eb;
+  --theme-primary-hover: #3b82f6;
+  --theme-primary-dark: #1e3a8a;
+  --theme-accent-text: #2563eb;
+  --theme-accent-text-dark: #60a5fa;
+  --theme-glow: rgba(59, 130, 246, 0.36);
+  --theme-badge-grad: linear-gradient(135deg, #38bdf8 0%, #2563eb 52%, #1e1b4b 100%);
+  --theme-text-grad: linear-gradient(90deg, #1d4ed8 0%, #22d3ee 50%, #3b82f6 100%);
+}
+
+[data-yono-theme="violet-amethyst"] {
+  --theme-primary: #7c3aed;
+  --theme-primary-hover: #8b5cf6;
+  --theme-primary-dark: #4c1d95;
+  --theme-accent-text: #7c3aed;
+  --theme-accent-text-dark: #c084fc;
+  --theme-glow: rgba(139, 92, 246, 0.38);
+  --theme-badge-grad: linear-gradient(135deg, #e879f9 0%, #7c3aed 52%, #3b0764 100%);
+  --theme-text-grad: linear-gradient(90deg, #7c3aed 0%, #f472b6 50%, #a855f7 100%);
+}
+
+[data-yono-theme="amber-crown"] {
+  --theme-primary: #d97706;
+  --theme-primary-hover: #f59e0b;
+  --theme-primary-dark: #78350f;
+  --theme-accent-text: #b45309;
+  --theme-accent-text-dark: #fbbf24;
+  --theme-glow: rgba(245, 158, 11, 0.38);
+  --theme-badge-grad: linear-gradient(135deg, #fde047 0%, #d97706 52%, #7c2d12 100%);
+  --theme-text-grad: linear-gradient(90deg, #b45309 0%, #fbbf24 50%, #ea580c 100%);
+}
+
+[data-yono-theme="cyan-cyber"] {
+  --theme-primary: #0891b2;
+  --theme-primary-hover: #06b6d4;
+  --theme-primary-dark: #164e63;
+  --theme-accent-text: #0891b2;
+  --theme-accent-text-dark: #22d3ee;
+  --theme-glow: rgba(6, 182, 212, 0.36);
+  --theme-badge-grad: linear-gradient(135deg, #5eead4 0%, #0891b2 52%, #0f172a 100%);
+  --theme-text-grad: linear-gradient(90deg, #0e7490 0%, #2dd4bf 50%, #06b6d4 100%);
+}
+
+[data-yono-theme="rose-magenta"] {
+  --theme-primary: #e11d48;
+  --theme-primary-hover: #f43f5e;
+  --theme-primary-dark: #881337;
+  --theme-accent-text: #e11d48;
+  --theme-accent-text-dark: #fb7185;
+  --theme-glow: rgba(244, 63, 94, 0.36);
+  --theme-badge-grad: linear-gradient(135deg, #f472b6 0%, #e11d48 52%, #831843 100%);
+  --theme-text-grad: linear-gradient(90deg, #be123c 0%, #fb923c 50%, #ec4899 100%);
+}
+
+/* 3D Design Primitives */
+.theme-3d-btn {
+  background: linear-gradient(180deg, var(--theme-primary-hover) 0%, var(--theme-primary) 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 0 0 var(--theme-primary-dark), 0 10px 20px -6px var(--theme-glow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.theme-3d-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 5px 0 0 var(--theme-primary-dark), 0 14px 24px -6px var(--theme-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.theme-3d-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 0 var(--theme-primary-dark), 0 5px 12px -4px var(--theme-glow);
+}
+
+.theme-3d-card {
+  box-shadow: 0 6px 0 0 rgba(15, 23, 42, 0.08), 0 16px 30px -12px var(--theme-glow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.dark .theme-3d-card {
+  box-shadow: 0 6px 0 0 rgba(2, 6, 23, 0.78), 0 16px 32px -12px var(--theme-glow), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.theme-3d-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--theme-primary);
+}
+
+.theme-3d-hero {
+  box-shadow: 0 10px 0 0 var(--theme-primary-dark), 0 24px 48px -12px var(--theme-glow);
+}
+
+.theme-tab-active {
+  background: linear-gradient(180deg, var(--theme-primary-hover) 0%, var(--theme-primary) 100%);
+  color: #ffffff;
+  box-shadow: 0 3px 0 0 var(--theme-primary-dark), 0 8px 16px -4px var(--theme-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.theme-accent-text {
+  color: var(--theme-accent-text);
+}
+
+.dark .theme-accent-text {
+  color: var(--theme-accent-text-dark);
+}
+
+.theme-dot-active {
+  background-color: var(--theme-primary-hover);
+}
+
+.theme-ambient-hero {
+  background-image: radial-gradient(60% 55% at 75% 25%, var(--theme-glow) 0%, transparent 72%);
+}
+
+@keyframes brand3dFloat {
+  0%, 100% {
+    transform: perspective(600px) rotateX(8deg) rotateY(-10deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(600px) rotateX(-6deg) rotateY(12deg) translateY(-2px);
+  }
+}
+
+@keyframes brandShine {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  45%, 100% {
+    transform: translateX(180%) skewX(-20deg);
+  }
+}
+
+@keyframes brandTextShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.brand-3d-badge {
+  background: var(--theme-badge-grad);
+  box-shadow: 0 4px 0 0 var(--theme-primary-dark), 0 8px 18px -3px var(--theme-glow);
+  animation: brand3dFloat 3.6s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.brand-3d-shine {
+  animation: brandShine 3.2s ease-in-out infinite;
+}
+
+.brand-3d-text {
+  background-image: var(--theme-text-grad);
+  background-size: 200% auto;
+  animation: brandTextShimmer 4s ease-in-out infinite;
+  filter: drop-shadow(0 2px 0 rgba(15, 23, 42, 0.28)) drop-shadow(0 6px 12px var(--theme-glow));
+}
